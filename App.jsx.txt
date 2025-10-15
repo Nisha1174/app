@@ -1,0 +1,68 @@
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
+import Navbar from "./Components/Navbar"
+import Footer from "./Components/Footer"
+import Hero from "./Pages/Hero"
+import BelowHero from "./Pages/BelowHero"
+import Whychoose from "./Pages/Whychoose"
+import Featured from "./Pages/Featured"
+import LatestProducts from "./Pages/LatestProducts"
+import Browse from "./Pages/Browse"
+import Faq from "./Pages/Faq"
+import Subscribe from "./Pages/Subscribe"
+import ScrollMarquee from "./Pages/ScrollMarquee"
+import AboutPage from "./Pages/AboutPage"
+import ProductPage from "./Pages/ProductPage"
+import ProductList from "./Pages/ProductList"
+import Cart from "./Components/Cart"
+import Banner1 from "./Pages/Banner1"
+import Banner2 from "./Pages/Banner2"
+import Checkout from "./Pages/Checkout"
+import MyAccount from "./Pages/MyAccount"
+import ForgotPassword from "./Pages/ForgotPassword"
+import Contact from "./Pages/Contact"
+import Blog from "./Pages/Blog"
+import BlogSinglePage from './Pages/BlogSinglePage';
+
+function App() {
+  return (
+    <Router>
+      <Navbar />
+      <Routes>
+        {/* Home Route */}
+        <Route
+          path="/"
+          element={
+            <>
+              <Hero />
+              {/* <BelowHero /> */}
+              {/* Numbers component removed from here */}
+              <Featured />
+              {/* <Whychoose /> */}
+              <LatestProducts />
+              <Browse />
+              <Banner1 />
+              <Banner2 />
+              <Faq />
+              <ScrollMarquee />
+              <Subscribe />
+            </>
+          }
+        />
+
+        <Route path="/products" element={<ProductPage />} />
+        <Route path="/product-detail" element={<ProductList />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:id" element={<BlogSinglePage />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/faq" element={<Faq />} />
+        <Route path="/account" element={<MyAccount />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+      </Routes>
+      <Footer />
+    </Router>
+  )
+}
+export default App
